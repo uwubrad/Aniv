@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Happy 49th Monthsary</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: black;
+      overflow: hidden;
+      font-family: 'Arial', sans-serif;
+      color: white;
+      text-align: center;
+    }
+
+    /* Stars background */
+    .stars {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 2s infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 1; }
+    }
+
+    /* Button */
+    a {
+      text-decoration: none;
+      background: #ff66b2;
+      padding: 12px 25px;
+      border-radius: 25px;
+      color: white;
+      font-size: 20px;
+      box-shadow: 0 0 15px #ff3399;
+      z-index: 2;
+    }
+    a:hover {
+      background: #ff1a75;
+    }
+
+    /* Popup card */
+    #popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      width: 80%;
+      max-width: 400px;
+      height: 300px;
+      background: rgba(255, 255, 255, 0.95);
+      color: #ff1a75;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(255, 0, 128, 0.6);
+      text-align: center;
+      animation: popIn 0.8s forwards;
+      z-index: 10;
+      overflow: hidden; /* keep hearts inside */
+      padding: 20px;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+      to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+    #popup h1 {
+      font-size: 26px;
+      margin-top: 30px;
+      margin-bottom: 15px;
+    }
+    #popup p {
+      font-size: 18px;
+      color: #333;
+      z-index: 2;
+      position: relative;
+    }
+
+    /* Close button */
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 22px;
+      color: #ff1a75;
+      cursor: pointer;
+      font-weight: bold;
+      z-index: 3;
+    }
+    .close-btn:hover {
+      color: black;
+    }
+
+    /* Falling hearts */
+    .heart {
+      position: absolute;
+      top: -20px;
+      color: #ff3399;
+      animation: fall linear forwards;
+      z-index: 1;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(320px);
+        opacity: 0;
+      }
+    }
+  </style>
+  <script>
+    function reveal() {
+      document.getElementById("popup").style.display = "block";
+      // start falling hearts inside popup
+      setInterval(createHeart, 500);
+    }
+
+    function closePopup() {
+      document.getElementById("popup").style.display = "none";
+    }
+
+    // stars background
+    window.onload = function() {
+      for (let i = 0; i < 100; i++) {
+        let star = document.createElement("div");
+        star.className = "stars";
+        star.style.top = Math.random() * 100 + "vh";
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.animationDuration = (1 + Math.random() * 3) + "s";
+        document.body.appendChild(star);
+      }
+    }
+
+    // hearts generator
+    function createHeart() {
+      let popup = document.getElementById("popup");
+      if (popup.style.display === "block") {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 90 + "%";
+        heart.style.fontSize = (15 + Math.random() * 20) + "px";
+        heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+        popup.appendChild(heart);
+
+        setTimeout(() => { heart.remove(); }, 5000);
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="first-page">
+    <h2>✨ Look at the stars ✨</h2>
+    <a href="#" onclick="reveal()">Click Me 💕</a>
+  </div>
+
+  <!-- Popup second page -->
+  <div id="popup">
+    <span class="close-btn" onclick="closePopup()">✖</span>
+    <h1>💖 Happy 49th Monthsary, My Wife! 💖</h1>
+    <p>Thank you for loving me through all these months. I love love love you very much my wifey. 🌹</p>
+  </div>
+</body>
+</html>
